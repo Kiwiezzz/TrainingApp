@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:services="clr-namespace:TrainingApp.Services"
+             x:Class="TrainingApp.Views.AppShell.ScanRoutinePage"
+             Title="{Binding [Scan_Title], Source={x:Static services:LocalizationService.Instance}}"
+             Shell.TabBarIsVisible="False">
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="16">
+            <!-- MODO ESCANEO / IMPORTACIÓN -->
+            <VerticalStackLayout x:Name="ScannerSection" Spacing="14">
+                <Label Text="{Binding [Scan_CameraHint], Source={x:Static services:LocalizationService.Instance}}"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Purple}"
+                       HorizontalTextAlignment="Center" />
+
+                <!-- Contenedor dinámico: la cámara se monta en C# SOLO después de conceder permiso CAMERA -->
+                <Border x:Name="CameraFrameBorder"
+                        IsVisible="False"
+                        HeightRequest="260"
+                        StrokeThickness="2"
+                        Stroke="{StaticResource Purple}"
+                        StrokeShape="RoundRectangle 20"
+                        BackgroundColor="{StaticResource Black}"
+                        Padding="0">
+                    <Grid>
+                        <Grid x:Name="CameraHostGrid" />
+                        <!-- Marco guía central -->
+                        <Border WidthRequest="175"
+                                HeightRequest="175"
+                                Stroke="{StaticResource LimeGreen}"
+                                StrokeThickness="2"
+                                BackgroundColor="Transparent"
+                                StrokeShape="RoundRectangle 14"
+                                InputTransparent="True"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <!-- Aviso cuando no hay cámara / sin permiso -->
+                <Border x:Name="CameraUnavailableBanner"
+                        IsVisible="False"
+                        Padding="14"
+                        Stroke="{StaticResource Gray300}"
+                        StrokeShape="RoundRectangle 14">
+                    <Label Text="{Binding [Scan_CameraUnavailable], Source={x:Static services:LocalizationService.Instance}}"
+                           FontSize="13"
+                           TextColor="Gray"
+                           HorizontalTextAlignment="Center" />
+                </Border>
+
+                <!-- Alternativas sin cámara: Imagen QR de galería y Portapapeles -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button x:Name="BtnPickQrImage"
+                            Grid.Column="0"
+                            Text="{Binding [Scan_PickImageButton], Source={x:Static services:LocalizationService.Instance}}"
+                            BackgroundColor="{StaticResource Purple}"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            CornerRadius="18"
+                            HeightRequest="44"
+                            MinimumHeightRequest="0"
+                            MinimumWidthRequest="0"
+                            Clicked="BtnPickQrImage_Clicked" />
+
+                    <Button x:Name="BtnPasteClipboard"
+                            Grid.Column="1"
+                            Text="{Binding [Scan_PasteClipboardButton], Source={x:Static services:LocalizationService.Instance}}"
+                            BackgroundColor="{StaticResource LimeGreen}"
+                            TextColor="{StaticResource Black}"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            CornerRadius="18"
+                            HeightRequest="44"
+                            MinimumHeightRequest="0"
+                            MinimumWidthRequest="0"
+                            Clicked="BtnPasteClipboard_Clicked" />
+                </Grid>
+
+                <!-- Entrada manual de link / código -->
+                <Border Padding="12,8"
+                        StrokeThickness="1"
+                        Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}"
+                        StrokeShape="RoundRectangle 16">
+                    <VerticalStackLayout Spacing="8">
+                        <Entry x:Name="EntManualPayload"
+                               Placeholder="{Binding [Scan_PastePlaceholder], Source={x:Static services:LocalizationService.Instance}}"
+                               PlaceholderColor="{StaticResource Gray500}"
+                               BackgroundColor="Transparent"
+                               FontSize="13" />
+                        <Button x:Name="BtnDecodeManual"
+                                Text="{Binding [Scan_DecodeButton], Source={x:Static services:LocalizationService.Instance}}"
+                                BackgroundColor="{StaticResource LightPurple}"
+                                TextColor="{StaticResource Black}"
+                                FontAttributes="Bold"
+                                FontSize="13"
+                                CornerRadius="16"
+                                HeightRequest="38"
+                                MinimumHeightRequest="0"
+                                MinimumWidthRequest="0"
+                                Clicked="BtnDecodeManual_Clicked" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <ActivityIndicator x:Name="BusySpinner"
+                               IsVisible="False"
+                               IsRunning="False"
+                               Color="{StaticResource Purple}" />
+
+            <!-- VISTA PREVIA DE RUTINA DETECTADA ANTES DE GUARDAR -->
+            <Border x:Name="PreviewSection"
+                    IsVisible="False"
+                    Padding="18"
+                    StrokeThickness="2"
+                    Stroke="{StaticResource Purple}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}"
+                    StrokeShape="RoundRectangle 20">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding [Scan_PreviewHeader], Source={x:Static services:LocalizationService.Instance}}"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="Gray"
+                           HorizontalTextAlignment="Center" />
+
+                    <Label x:Name="LblPreviewName"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Purple}"
+                           HorizontalTextAlignment="Center" />
+
+                    <Label x:Name="LblPreviewSummary"
+                           FontSize="14"
+                           TextColor="Gray"
+                           HorizontalTextAlignment="Center" />
+
+                    <VerticalStackLayout x:Name="PreviewExercisesList" Spacing="6">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <Label Grid.Column="0"
+                                           Text="{Binding DisplayName}"
+                                           FontAttributes="Bold" />
+                                    <Label Grid.Column="1"
+                                           Text="{Binding TargetSummary}"
+                                           TextColor="{StaticResource Purple}"
+                                           FontAttributes="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
+                    <Button x:Name="BtnSaveImported"
+                            Text="{Binding [Scan_ImportButton], Source={x:Static services:LocalizationService.Instance}}"
+                            BackgroundColor="{StaticResource LimeGreen}"
+                            TextColor="{StaticResource Black}"
+                            FontAttributes="Bold"
+                            CornerRadius="24"
+                            HeightRequest="48"
+                            Clicked="BtnSaveImported_Clicked" />
+
+                    <Button x:Name="BtnScanAgain"
+                            Text="{Binding [Scan_ScanAgainButton], Source={x:Static services:LocalizationService.Instance}}"
+                            BackgroundColor="{StaticResource Gray300}"
+                            TextColor="{StaticResource Black}"
+                            FontAttributes="Bold"
+                            CornerRadius="22"
+                            HeightRequest="42"
+                            Clicked="BtnScanAgain_Clicked" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

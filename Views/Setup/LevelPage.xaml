@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:services="clr-namespace:TrainingApp.Services"
+             x:Class="TrainingApp.Views.Setup.LevelPage"
+             Title="{Binding [Setup_LevelTitle], Source={x:Static services:LocalizationService.Instance}}">
+    <ScrollView VerticalScrollBarVisibility="Always">
+        <VerticalStackLayout Spacing="20" Padding="0,0,0,24">
+            <VerticalStackLayout Padding="20,30,20,0">
+                <Label Text="{Binding [Setup_LevelQuestion], Source={x:Static services:LocalizationService.Instance}}"
+                       HorizontalOptions="Center"
+                       TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"
+                       FontAttributes="Bold"
+                       FontSize="24"
+                       WidthRequest="300"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <Label Text="{Binding [Setup_LevelSubtitle], Source={x:Static services:LocalizationService.Instance}}"
+                   FontSize="14"
+                   Padding="20,0"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,0,0,16" />
+
+            <VerticalStackLayout Spacing="28" WidthRequest="300" HorizontalOptions="Center">
+                <Button x:Name="btnPrin" Clicked="OnLevelButtonClicked" HeightRequest="50" Text="{Binding [Setup_LevelBeginner], Source={x:Static services:LocalizationService.Instance}}" TextColor="White" FontSize="Medium" FontAttributes="Bold" BackgroundColor="{StaticResource LightPurple}" />
+                <Button x:Name="btnInt" Clicked="OnLevelButtonClicked" HeightRequest="50" Text="{Binding [Setup_LevelIntermediate], Source={x:Static services:LocalizationService.Instance}}" TextColor="White" FontSize="Medium" FontAttributes="Bold" BackgroundColor="{StaticResource LightPurple}" />
+                <Button x:Name="btnAvan" Clicked="OnLevelButtonClicked" HeightRequest="50" Text="{Binding [Setup_LevelAdvanced], Source={x:Static services:LocalizationService.Instance}}" TextColor="White" FontSize="Medium" FontAttributes="Bold" BackgroundColor="{StaticResource LightPurple}" />
+            </VerticalStackLayout>
+
+            <Button Text="{Binding [Common_Continue], Source={x:Static services:LocalizationService.Instance}}"
+                    Margin="0,30,0,0"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    Padding="50,0"
+                    CornerRadius="24"
+                    HeightRequest="48"
+                    BorderColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray300}}"
+                    BorderWidth="2"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource LimeGreen}, Dark={StaticResource Gray600}}"
+                    FontSize="Medium"
+                    TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"
+                    Clicked="Button_Clicked"
+                    x:Name="BtnContinue" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

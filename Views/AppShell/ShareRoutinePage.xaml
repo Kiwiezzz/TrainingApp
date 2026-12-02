@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:services="clr-namespace:TrainingApp.Services"
+             x:Class="TrainingApp.Views.AppShell.ShareRoutinePage"
+             Title="{Binding [Share_Title], Source={x:Static services:LocalizationService.Instance}}"
+             Shell.TabBarIsVisible="False">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Border Padding="18"
+                    StrokeThickness="1"
+                    Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}"
+                    StrokeShape="RoundRectangle 22">
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                    <Label x:Name="LblRoutineName"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Purple}"
+                           HorizontalTextAlignment="Center" />
+
+                    <Label x:Name="LblRoutineSummary"
+                           FontSize="14"
+                           TextColor="Gray"
+                           HorizontalTextAlignment="Center" />
+
+                    <!-- Contenedor blanco alto contraste para lectura instantánea del QR -->
+                    <Border BackgroundColor="White"
+                            Stroke="{StaticResource LightPurple}"
+                            StrokeThickness="2"
+                            StrokeShape="RoundRectangle 18"
+                            WidthRequest="264"
+                            HeightRequest="264"
+                            Padding="12"
+                            HorizontalOptions="Center">
+                        <Grid>
+                            <ActivityIndicator x:Name="QrSpinner"
+                                               IsVisible="False"
+                                               IsRunning="False"
+                                               Color="{StaticResource Purple}"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center" />
+                            <Image x:Name="ImgQrCode"
+                                   WidthRequest="240"
+                                   HeightRequest="240"
+                                   Aspect="AspectFit" />
+                        </Grid>
+                    </Border>
+
+                    <Label Text="{Binding [Share_ScanHint], Source={x:Static services:LocalizationService.Instance}}"
+                           FontSize="13"
+                           TextColor="Gray"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Código seleccionable y copiable en pantalla -->
+            <Border Padding="14,10"
+                    StrokeThickness="1"
+                    Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}"
+                    StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{Binding [Share_CodeBoxLabel], Source={x:Static services:LocalizationService.Instance}}"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Purple}" />
+                    <Entry x:Name="EntShareCode"
+                           IsReadOnly="True"
+                           FontSize="12"
+                           BackgroundColor="Transparent" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Menús emergentes nativos para compartir texto o imagen -->
+            <VerticalStackLayout Spacing="12">
+                <Button x:Name="BtnShareWhatsApp"
+                        Text="{Binding [Share_WhatsAppButton], Source={x:Static services:LocalizationService.Instance}}"
+                        BackgroundColor="{StaticResource LimeGreen}"
+                        TextColor="{StaticResource Black}"
+                        FontAttributes="Bold"
+                        FontSize="15"
+                        CornerRadius="24"
+                        HeightRequest="48"
+                        Clicked="BtnShareWhatsApp_Clicked" />
+
+                <Button x:Name="BtnShareImage"
+                        Text="{Binding [Share_ImageButton], Source={x:Static services:LocalizationService.Instance}}"
+                        BackgroundColor="{StaticResource Purple}"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="15"
+                        CornerRadius="24"
+                        HeightRequest="48"
+                        Clicked="BtnShareImage_Clicked" />
+
+                <Button x:Name="BtnCopyLink"
+                        Text="{Binding [Share_CopyButton], Source={x:Static services:LocalizationService.Instance}}"
+                        BackgroundColor="{StaticResource LightPurple}"
+                        TextColor="{StaticResource Black}"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        CornerRadius="24"
+                        HeightRequest="44"
+                        Clicked="BtnCopyLink_Clicked" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

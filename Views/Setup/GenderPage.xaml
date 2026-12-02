@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:services="clr-namespace:TrainingApp.Services"
+             x:Class="TrainingApp.Views.Setup.GenderPage"
+             Title="{Binding [Setup_GenderTitle], Source={x:Static services:LocalizationService.Instance}}">
+    <ScrollView VerticalScrollBarVisibility="Always">
+        <VerticalStackLayout Spacing="24" Padding="0,0,0,24">
+            <StackLayout Padding="20,24,20,0">
+                <Label Text="{Binding [Setup_GenderQuestion], Source={x:Static services:LocalizationService.Instance}}"
+                       HorizontalOptions="Center"
+                       TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"
+                       FontAttributes="Bold"
+                       FontSize="24" />
+            </StackLayout>
+
+            <VerticalStackLayout Spacing="22">
+                <StackLayout BackgroundColor="{StaticResource Purple}"
+                             Padding="20,24">
+                    <Label Text="{Binding [Setup_GenderSubtitle], Source={x:Static services:LocalizationService.Instance}}"
+                           HorizontalOptions="Center"
+                           TextColor="White"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center" />
+                </StackLayout>
+
+                <ImageButton Source="male_on.svg"
+                             x:Name="BtnMale"
+                             WidthRequest="100"
+                             HeightRequest="100"
+                             Clicked="Male_Clicked" />
+
+                <ImageButton Source="female_off.svg"
+                             x:Name="BtnFemale"
+                             Margin="0"
+                             Padding="0"
+                             WidthRequest="100"
+                             HeightRequest="100"
+                             CornerRadius="50"
+                             Clicked="Female_Clicked" />
+            </VerticalStackLayout>
+
+            <Button Text="{Binding [Common_Continue], Source={x:Static services:LocalizationService.Instance}}"
+                    Margin="0,12,0,0"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    Padding="50,0"
+                    CornerRadius="24"
+                    HeightRequest="48"
+                    BorderColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray300}}"
+                    BorderWidth="2"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource LimeGreen}, Dark={StaticResource Gray600}}"
+                    FontSize="Medium"
+                    TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"
+                    Clicked="Button_Clicked"
+                    x:Name="BtnContinue" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

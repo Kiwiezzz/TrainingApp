@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:services="clr-namespace:TrainingApp.Services"
+             x:Class="TrainingApp.Views.Setup.StartupPage"
+             BackgroundColor="{StaticResource Black}"
+             Shell.NavBarIsVisible="False">
+    <ScrollView VerticalScrollBarVisibility="Always">
+        <VerticalStackLayout BackgroundColor="{StaticResource Black}" Padding="0,0,0,24">
+            <Grid Padding="16,10,16,4" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <Button x:Name="BtnLangEs"
+                        Grid.Column="1"
+                        Text="ES"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        CornerRadius="14"
+                        HeightRequest="34"
+                        Padding="12,0"
+                        Clicked="BtnLangEs_Clicked" />
+                <Button x:Name="BtnLangEn"
+                        Grid.Column="2"
+                        Text="EN"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        CornerRadius="14"
+                        HeightRequest="34"
+                        Padding="12,0"
+                        Clicked="BtnLangEn_Clicked" />
+            </Grid>
+
+            <Image Source="arnold"
+                   Aspect="AspectFit"
+                   HeightRequest="330"
+                   MaximumHeightRequest="340"
+                   HorizontalOptions="Fill"
+                   Margin="0,4" />
+
+            <VerticalStackLayout Spacing="15" Padding="0,12,0,0">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="{Binding [Setup_StartupLine1], Source={x:Static services:LocalizationService.Instance}}" TextColor="{StaticResource LimeGreen}" HorizontalOptions="Center" FontSize="27" FontAttributes="Bold" />
+                    <Label Text="{Binding [Setup_StartupLine2], Source={x:Static services:LocalizationService.Instance}}" TextColor="{StaticResource LimeGreen}" HorizontalOptions="Center" FontSize="27" FontAttributes="Bold" />
+                    <Label Text="{Binding [Setup_StartupLine3], Source={x:Static services:LocalizationService.Instance}}" TextColor="{StaticResource LimeGreen}" HorizontalOptions="Center" FontSize="27" FontAttributes="Bold" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout BackgroundColor="{StaticResource Purple}" Padding="20,12">
+                    <Label Text="{Binding [Setup_StartupQuote], Source={x:Static services:LocalizationService.Instance}}"
+                           TextColor="White"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                </VerticalStackLayout>
+
+                <Button Clicked="Button_Clicked"
+                        Text="{Binding [Common_Start], Source={x:Static services:LocalizationService.Instance}}"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Center"
+                        Margin="0,4,0,0"
+                        Padding="50,0"
+                        CornerRadius="24"
+                        HeightRequest="48"
+                        BorderColor="{StaticResource Gray300}"
+                        BorderWidth="2"
+                        BackgroundColor="{StaticResource Gray600}"
+                        FontSize="Medium"
+                        TextColor="White"
+                        x:Name="BtnContinue" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

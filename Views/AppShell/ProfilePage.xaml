@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:services="clr-namespace:TrainingApp.Services"
+             x:Class="TrainingApp.Views.AppShell.ProfilePage"
+             Title="{Binding [Profile_Title], Source={x:Static services:LocalizationService.Instance}}">
+    <ScrollView Orientation="Vertical">
+        <VerticalStackLayout Padding="0,0,0,24">
+            <VerticalStackLayout BackgroundColor="{StaticResource LightPurple}" Padding="10,12,10,18" Spacing="8">
+                <Label Text="{Binding [Profile_YourProfile], Source={x:Static services:LocalizationService.Instance}}"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Black}"
+                       HorizontalOptions="Center" />
+
+                <Grid HorizontalOptions="Center" VerticalOptions="Center" WidthRequest="124" HeightRequest="124">
+                    <Border WidthRequest="120"
+                            HeightRequest="120"
+                            Padding="0"
+                            StrokeThickness="2"
+                            Stroke="White"
+                            StrokeShape="RoundRectangle 60">
+                        <ImageButton CornerRadius="60"
+                                     WidthRequest="120"
+                                     HeightRequest="120"
+                                     Aspect="AspectFill"
+                                     x:Name="ProfileImage"
+                                     Clicked="OnChangeImageClicked" />
+                    </Border>
+
+                    <Border HeightRequest="34"
+                            WidthRequest="34"
+                            Padding="0"
+                            BackgroundColor="{StaticResource LimeGreen}"
+                            Stroke="{StaticResource LimeGreen}"
+                            StrokeShape="RoundRectangle 17"
+                            HorizontalOptions="End"
+                            VerticalOptions="End">
+                        <ImageButton Source="lapiz"
+                                     BackgroundColor="Transparent"
+                                     Padding="6"
+                                     WidthRequest="34"
+                                     HeightRequest="34"
+                                     Clicked="OnChangeImageClicked" />
+                    </Border>
+                </Grid>
+
+                <Label Text="{Binding Name}"
+                       HorizontalOptions="Center"
+                       TextColor="{StaticResource Black}"
+                       FontSize="Large"
+                       FontAttributes="Bold" />
+
+                <Label Text="{Binding Email}"
+                       HorizontalOptions="Center"
+                       TextColor="{StaticResource Black}"
+                       FontSize="Medium" />
+
+                <Border BackgroundColor="{StaticResource Purple}"
+                        Stroke="{StaticResource Purple}"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="12"
+                        HorizontalOptions="Center"
+                        WidthRequest="310"
+                        HeightRequest="80">
+                    <Grid ColumnDefinitions="*,1,*,1,*" VerticalOptions="Center">
+                        <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
+                            <Label FontSize="Medium" HorizontalOptions="Center">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding Weight}" TextColor="White" FontAttributes="Bold" />
+                                        <Span Text=" Kg" TextColor="White" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <Label Text="{Binding [Profile_Weight], Source={x:Static services:LocalizationService.Instance}}" FontSize="Small" TextColor="White" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+
+                        <BoxView BackgroundColor="White" Grid.Column="1" WidthRequest="1" VerticalOptions="Fill" />
+
+                        <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                            <Label Text="{Binding Age}" FontSize="Medium" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
+                            <Label Text="{Binding [Profile_Age], Source={x:Static services:LocalizationService.Instance}}" FontSize="Small" TextColor="White" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+
+                        <BoxView BackgroundColor="White" Grid.Column="3" WidthRequest="1" VerticalOptions="Fill" />
+
+                        <VerticalStackLayout Grid.Column="4" HorizontalOptions="Center">
+                            <Label FontSize="Medium" HorizontalOptions="Center">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding Height}" TextColor="White" FontAttributes="Bold" />
+                                        <Span Text=" Cm" TextColor="White" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <Label Text="{Binding [Profile_Height], Source={x:Static services:LocalizationService.Instance}}" FontSize="Small" TextColor="White" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout WidthRequest="310" HorizontalOptions="Center" Margin="0,12,0,0" Spacing="6">
+                <Label Text="{Binding [Profile_FullName], Source={x:Static services:LocalizationService.Instance}}"
+                       TextColor="{StaticResource Purple}"
+                       FontAttributes="Bold"
+                       FontSize="14" />
+                <Grid ColumnDefinitions="250,*" RowDefinitions="42" ColumnSpacing="10">
+                    <Border BackgroundColor="White"
+                            Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource White}}"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="10,0"
+                            Grid.Column="0">
+                        <Entry FontAttributes="Bold"
+                               FontSize="14"
+                               Placeholder="{Binding [Profile_FullName], Source={x:Static services:LocalizationService.Instance}}"
+                               PlaceholderColor="{StaticResource Gray500}"
+                               BackgroundColor="Transparent"
+                               TextColor="{StaticResource Black}"
+                               x:Name="EntName"
+                               Text="{Binding Name, Mode=OneWay}" />
+                    </Border>
+                    <Button x:Name="btnName" CornerRadius="10" ImageSource="lapiz" Grid.Column="1" BackgroundColor="{StaticResource LimeGreen}" Clicked="Button_Clicked1" />
+                </Grid>
+
+                <Label Text="{Binding [Profile_Username], Source={x:Static services:LocalizationService.Instance}}"
+                       TextColor="{StaticResource Purple}"
+                       FontAttributes="Bold"
+                       FontSize="14"
+                       Margin="0,6,0,0" />
+                <Grid ColumnDefinitions="250,*" RowDefinitions="42" ColumnSpacing="10">
+                    <Border BackgroundColor="White"
+                            Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource White}}"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="10,0"
+                            Grid.Column="0">
+                        <Entry FontAttributes="Bold"
+                               FontSize="14"
+                               Placeholder="{Binding [Profile_Username], Source={x:Static services:LocalizationService.Instance}}"
+                               PlaceholderColor="{StaticResource Gray500}"
+                               BackgroundColor="Transparent"
+                               TextColor="{StaticResource Black}"
+                               x:Name="EntNick"
+                               Text="{Binding Username, Mode=OneWay}" />
+                    </Border>
+                    <Button x:Name="btnNick" CornerRadius="10" ImageSource="lapiz" Grid.Column="1" BackgroundColor="{StaticResource LimeGreen}" Clicked="Button_Clicked2" />
+                </Grid>
+
+                <Label Text="{Binding [Profile_Email], Source={x:Static services:LocalizationService.Instance}}"
+                       TextColor="{StaticResource Purple}"
+                       FontAttributes="Bold"
+                       FontSize="14"
+                       Margin="0,6,0,0" />
+                <Grid ColumnDefinitions="250,*" RowDefinitions="42" ColumnSpacing="10">
+                    <Border BackgroundColor="White"
+                            Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource White}}"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="10,0"
+                            Grid.Column="0">
+                        <Entry FontAttributes="Bold"
+                               FontSize="14"
+                               Keyboard="Email"
+                               Placeholder="{Binding [Profile_Email], Source={x:Static services:LocalizationService.Instance}}"
+                               PlaceholderColor="{StaticResource Gray500}"
+                               BackgroundColor="Transparent"
+                               TextColor="{StaticResource Black}"
+                               x:Name="EntEmail"
+                               Text="{Binding Email, Mode=OneWay}" />
+                    </Border>
+                    <Button x:Name="btnEmail" CornerRadius="10" ImageSource="lapiz" Grid.Column="1" BackgroundColor="{StaticResource LimeGreen}" Clicked="Button_Clicked3" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout WidthRequest="310" HorizontalOptions="Center" Margin="0,14,0,0">
+                <Grid ColumnDefinitions="*,*,*" RowDefinitions="28,46,60" ColumnSpacing="10">
+                    <Label Text="{Binding [Profile_WeightKg], Source={x:Static services:LocalizationService.Instance}}"
+                           TextColor="{StaticResource Purple}"
+                           FontAttributes="Bold"
+                           FontSize="14"
+                           HorizontalTextAlignment="Center"
+                           Grid.Column="0"
+                           Grid.Row="0" />
+                    <Label Text="{Binding [Profile_Age], Source={x:Static services:LocalizationService.Instance}}"
+                           TextColor="{StaticResource Purple}"
+                           FontAttributes="Bold"
+                           FontSize="14"
+                           HorizontalTextAlignment="Center"
+                           Grid.Column="1"
+                           Grid.Row="0" />
+                    <Label Text="{Binding [Profile_HeightCm], Source={x:Static services:LocalizationService.Instance}}"
+                           TextColor="{StaticResource Purple}"
+                           FontAttributes="Bold"
+                           FontSize="14"
+                           HorizontalTextAlignment="Center"
+                           Grid.Column="2"
+                           Grid.Row="0" />
+
+                    <Border BackgroundColor="White"
+                            Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource White}}"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="8,0"
+                            HeightRequest="42"
+                            Grid.Column="0"
+                            Grid.Row="1">
+                        <Entry FontAttributes="Bold"
+                               Text="{Binding Weight, Mode=OneWay}"
+                               FontSize="14"
+                               HorizontalTextAlignment="Center"
+                               PlaceholderColor="{StaticResource Gray500}"
+                               BackgroundColor="Transparent"
+                               TextColor="{StaticResource Black}"
+                               x:Name="EntPeso"
+                               Keyboard="Numeric" />
+                    </Border>
+
+                    <Border BackgroundColor="White"
+                            Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource White}}"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="8,0"
+                            HeightRequest="42"
+                            Grid.Column="1"
+                            Grid.Row="1">
+                        <Entry FontAttributes="Bold"
+                               Text="{Binding Age, Mode=OneWay}"
+                               FontSize="14"
+                               HorizontalTextAlignment="Center"
+                               PlaceholderColor="{StaticResource Gray500}"
+                               BackgroundColor="Transparent"
+                               TextColor="{StaticResource Black}"
+                               x:Name="EntEdad"
+                               Keyboard="Numeric" />
+                    </Border>
+
+                    <Border BackgroundColor="White"
+                            Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource White}}"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="8,0"
+                            HeightRequest="42"
+                            Grid.Column="2"
+                            Grid.Row="1">
+                        <Entry FontAttributes="Bold"
+                               Text="{Binding Height, Mode=OneWay}"
+                               FontSize="14"
+                               HorizontalTextAlignment="Center"
+                               PlaceholderColor="{StaticResource Gray500}"
+                               BackgroundColor="Transparent"
+                               TextColor="{StaticResource Black}"
+                               x:Name="EntAltura"
+                               Keyboard="Numeric" />
+                    </Border>
+
+                    <Button Grid.Row="2"
+                            Grid.ColumnSpan="3"
+                            HeightRequest="48"
+                            BackgroundColor="{StaticResource LimeGreen}"
+                            Text="{Binding [Profile_EditProgress], Source={x:Static services:LocalizationService.Instance}}"
+                            TextColor="{StaticResource Black}"
+                            FontAttributes="Bold"
+                            FontSize="Medium"
+                            CornerRadius="24"
+                            Margin="0,10,0,0"
+                            x:Name="btnEditProgress"
+                            Clicked="EditProgress_Clicked" />
+                </Grid>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

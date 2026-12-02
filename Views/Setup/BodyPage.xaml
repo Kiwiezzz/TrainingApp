@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:services="clr-namespace:TrainingApp.Services"
+             x:Class="TrainingApp.Views.Setup.BodyPage"
+             Title="{Binding [Setup_BodyTitle], Source={x:Static services:LocalizationService.Instance}}">
+    <ScrollView VerticalScrollBarVisibility="Always">
+        <VerticalStackLayout Padding="0,10,0,24">
+            <Label Text="{Binding [Setup_BodyQuestion], Source={x:Static services:LocalizationService.Instance}}"
+                   TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   FontSize="24"
+                   Margin="0,0,0,10" />
+            <Label Text="{Binding [Setup_BodySubtitle], Source={x:Static services:LocalizationService.Instance}}"
+                   FontSize="14"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,0,0,16" />
+
+            <VerticalStackLayout BackgroundColor="{AppThemeBinding Light={StaticResource LightPurple}, Dark={StaticResource Purple}}"
+                                 Padding="20,30">
+                <Label Text="{Binding [Setup_AgeQuestion], Source={x:Static services:LocalizationService.Instance}}"
+                       TextColor="White"
+                       FontAttributes="Bold"
+                       FontSize="Medium"
+                       Margin="0,0,0,8" />
+                <Border BackgroundColor="White"
+                        Stroke="White"
+                        StrokeShape="RoundRectangle 22"
+                        HeightRequest="46"
+                        Padding="14,0">
+                    <Entry FontAttributes="Bold"
+                           FontSize="Medium"
+                           Placeholder="{Binding [Setup_AgePlaceholder], Source={x:Static services:LocalizationService.Instance}}"
+                           PlaceholderColor="{StaticResource Gray500}"
+                           BackgroundColor="Transparent"
+                           Keyboard="Numeric"
+                           TextColor="{StaticResource Black}"
+                           x:Name="entEdad" />
+                </Border>
+
+                <Label Text="{Binding [Setup_HeightQuestion], Source={x:Static services:LocalizationService.Instance}}"
+                       TextColor="White"
+                       FontAttributes="Bold"
+                       FontSize="Medium"
+                       Margin="0,18,0,8" />
+                <Border BackgroundColor="White"
+                        Stroke="White"
+                        StrokeShape="RoundRectangle 22"
+                        HeightRequest="46"
+                        Padding="14,0">
+                    <Entry FontAttributes="Bold"
+                           FontSize="Medium"
+                           Placeholder="{Binding [Setup_HeightPlaceholder], Source={x:Static services:LocalizationService.Instance}}"
+                           PlaceholderColor="{StaticResource Gray500}"
+                           BackgroundColor="Transparent"
+                           Keyboard="Numeric"
+                           TextColor="{StaticResource Black}"
+                           x:Name="entAltura" />
+                </Border>
+
+                <Label x:Name="lblPesoUnidad"
+                       Text="{Binding [Setup_WeightQuestionKg], Source={x:Static services:LocalizationService.Instance}}"
+                       TextColor="White"
+                       FontAttributes="Bold"
+                       FontSize="Medium"
+                       Margin="0,18,0,8" />
+                <Border Padding="14,0"
+                        HeightRequest="46"
+                        StrokeShape="RoundRectangle 22"
+                        BackgroundColor="White"
+                        StrokeThickness="0">
+                    <Entry FontAttributes="Bold"
+                           FontSize="Medium"
+                           Placeholder="{Binding [Setup_WeightPlaceholder], Source={x:Static services:LocalizationService.Instance}}"
+                           PlaceholderColor="{StaticResource Gray500}"
+                           BackgroundColor="Transparent"
+                           Keyboard="Numeric"
+                           TextColor="{StaticResource Black}"
+                           x:Name="entPeso" />
+                </Border>
+
+                <Button BackgroundColor="{StaticResource LimeGreen}"
+                        Text="{Binding [Setup_UnitButtonKg], Source={x:Static services:LocalizationService.Instance}}"
+                        FontSize="Small"
+                        CornerRadius="22"
+                        Margin="0,18,0,0"
+                        x:Name="btnKg"
+                        Clicked="kg_Clicked"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource Black}"
+                        HorizontalOptions="Center"
+                        WidthRequest="260" />
+            </VerticalStackLayout>
+
+            <Button Text="{Binding [Common_Continue], Source={x:Static services:LocalizationService.Instance}}"
+                    Margin="0,30,0,0"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    Padding="50,0"
+                    CornerRadius="24"
+                    HeightRequest="48"
+                    BorderColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray300}}"
+                    BorderWidth="2"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource LimeGreen}, Dark={StaticResource Gray600}}"
+                    FontSize="Medium"
+                    TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"
+                    Clicked="Button_Clicked"
+                    x:Name="BtnContinue" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

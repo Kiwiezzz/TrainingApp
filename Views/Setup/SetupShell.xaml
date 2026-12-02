@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell
+    x:Class="TrainingApp.SetupShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:TrainingApp.Views.Setup"
+    xmlns:services="clr-namespace:TrainingApp.Services"
+    Shell.FlyoutBehavior="Disabled">
+
+    <ShellContent
+        Title="{Binding [Tab_Home], Source={x:Static services:LocalizationService.Instance}}"
+        ContentTemplate="{DataTemplate local:StartupPage}"
+        Route="home" />
+</Shell>

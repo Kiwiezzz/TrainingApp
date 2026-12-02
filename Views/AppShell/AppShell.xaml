@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="TrainingApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:TrainingApp.Views.AppShell"
+    xmlns:services="clr-namespace:TrainingApp.Services"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.TabBarBackgroundColor="{AppThemeBinding Light={StaticResource SoftGray}, Dark={StaticResource Black}}"
+    Shell.TabBarForegroundColor="{AppThemeBinding Light={StaticResource Purple}, Dark={StaticResource Purple}}"
+    Shell.TabBarTitleColor="{AppThemeBinding Light={StaticResource Purple}, Dark={StaticResource Purple}}"
+    Shell.TabBarUnselectedColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}">
+    <TabBar>
+        <ShellContent x:Name="HomeTab" Title="{Binding [Tab_Home], Source={x:Static services:LocalizationService.Instance}}" Icon="home_icon" Route="Home" ContentTemplate="{DataTemplate local:HomePage}" />
+        <ShellContent x:Name="TrainTab" Title="{Binding [Tab_Train], Source={x:Static services:LocalizationService.Instance}}" Icon="train_icon" Route="Training" ContentTemplate="{DataTemplate local:TrainingPage}" />
+        <ShellContent x:Name="ProfileTab" Title="{Binding [Tab_Profile], Source={x:Static services:LocalizationService.Instance}}" Icon="user_icon" Route="Profile" ContentTemplate="{DataTemplate local:ProfilePage}" />
+        <ShellContent x:Name="SettingsTab" Title="{Binding [Tab_Settings], Source={x:Static services:LocalizationService.Instance}}" Icon="settings_icon" Route="Settings" ContentTemplate="{DataTemplate local:SettingsPage}" />
+    </TabBar>
+</Shell>

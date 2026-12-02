@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:services="clr-namespace:TrainingApp.Services"
+             x:Class="TrainingApp.Views.AppShell.TrainingPage"
+             Title="{Binding [Training_Title], Source={x:Static services:LocalizationService.Instance}}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            <Label Text="{Binding [Training_Ready], Source={x:Static services:LocalizationService.Instance}}"
+                   HorizontalOptions="Center"
+                   FontSize="Large"
+                   FontAttributes="Bold" />
+
+            <Image Source="time.svg"
+                   HorizontalOptions="Center"
+                   WidthRequest="100"
+                   HeightRequest="100"
+                   Scale="1.1"
+                   Margin="0,20,0,20" />
+
+            <Label Text="{Binding [Training_SelectPrompt], Source={x:Static services:LocalizationService.Instance}}"
+                   FontSize="Large"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource Purple}"
+                   FontAttributes="Bold"
+                   x:Name="LblName"
+                   Margin="0,0,0,10" />
+
+            <Button Text="{Binding [Training_StartButton], Source={x:Static services:LocalizationService.Instance}}"
+                    x:Name="BtnStart"
+                    HorizontalOptions="Center"
+                    Padding="40,0"
+                    CornerRadius="25"
+                    FontAttributes="Bold"
+                    FontSize="Medium"
+                    IsEnabled="False"
+                    Clicked="BtnStart_Clicked">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="{StaticResource LimeGreen}" />
+                                    <Setter Property="TextColor" Value="{StaticResource Black}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Disabled">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                    <Setter Property="TextColor" Value="{StaticResource Gray600}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+            </Button>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

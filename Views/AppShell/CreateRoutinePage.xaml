@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:services="clr-namespace:TrainingApp.Services"
+             x:Class="TrainingApp.Views.AppShell.CreateRoutinePage"
+             Shell.TabBarIsVisible="False"
+             Shell.NavBarIsVisible="True">
+    <Grid>
+        <Grid RowDefinitions="Auto,*,Auto">
+            <!-- Conmutador de 2 pestañas -->
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="*,*"
+                  ColumnSpacing="8"
+                  Padding="14,10,14,8">
+                <Button x:Name="BtnTabCatalog"
+                        Grid.Column="0"
+                        Text="{Binding [Builder_TabCatalog], Source={x:Static services:LocalizationService.Instance}}"
+                        CornerRadius="20"
+                        HeightRequest="42"
+                        FontAttributes="Bold"
+                        Clicked="BtnTabCatalog_Clicked" />
+                <Button x:Name="BtnTabRoutine"
+                        Grid.Column="1"
+                        Text="Mi Rutina (0)"
+                        CornerRadius="20"
+                        HeightRequest="42"
+                        FontAttributes="Bold"
+                        Clicked="BtnTabRoutine_Clicked" />
+            </Grid>
+
+            <!-- PESTAÑA 1: CATÁLOGO -->
+            <Grid x:Name="CatalogView"
+                  Grid.Row="1"
+                  RowDefinitions="Auto,Auto,Auto,*"
+                  IsVisible="True">
+                <!-- Buscador + botón nube -->
+                <Grid Grid.Row="0"
+                      ColumnDefinitions="*,Auto"
+                      ColumnSpacing="8"
+                      Padding="12,0,12,6">
+                    <Border Grid.Column="0"
+                            Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                            StrokeShape="RoundRectangle 20"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}"
+                            Padding="10,0"
+                            HeightRequest="44">
+                        <Entry x:Name="SearchEntry"
+                               Placeholder="{Binding [Builder_SearchPlaceholder], Source={x:Static services:LocalizationService.Instance}}"
+                               PlaceholderColor="{StaticResource Gray500}"
+                               BackgroundColor="Transparent"
+                               TextChanged="SearchEntry_TextChanged"
+                               Completed="BtnSearchOnline_Clicked" />
+                    </Border>
+                    <Button x:Name="BtnSearchOnline"
+                            Grid.Column="1"
+                            Text="{Binding [Builder_SearchOnlineButton], Source={x:Static services:LocalizationService.Instance}}"
+                            BackgroundColor="{StaticResource Purple}"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            CornerRadius="20"
+                            HeightRequest="44"
+                            Padding="12,0"
+                            Clicked="BtnSearchOnline_Clicked" />
+                </Grid>
+
+                <!-- Chips de filtro por grupo muscular -->
+                <ScrollView Grid.Row="1"
+                            Orientation="Horizontal"
+                            HorizontalScrollBarVisibility="Never"
+                            Padding="12,2,12,6">
+                    <HorizontalStackLayout x:Name="FilterChipsStack" Spacing="8" />
+                </ScrollView>
+
+                <!-- Indicador de estado / carga -->
+                <VerticalStackLayout Grid.Row="2" Padding="14,0,14,4" Spacing="4">
+                    <ActivityIndicator x:Name="CatalogSpinner"
+                                       IsRunning="False"
+                                       IsVisible="False"
+                                       Color="{StaticResource Purple}"
+                                       HeightRequest="24" />
+                    <Label x:Name="CatalogStatusLabel"
+                           IsVisible="False"
+                           FontSize="12"
+                           TextColor="{StaticResource Gray500}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+
+                <!-- Lista del Catálogo -->
+                <CollectionView x:Name="CatalogCollectionView"
+                                Grid.Row="3"
+                                ItemsSource="{Binding CatalogExercises}"
+                                Margin="10,0">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="4,5"
+                                    Padding="10"
+                                    StrokeThickness="1"
+                                    Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}"
+                                    StrokeShape="RoundRectangle 14">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                    <Border Grid.Column="0"
+                                            WidthRequest="60"
+                                            HeightRequest="60"
+                                            Padding="0"
+                                            StrokeThickness="0"
+                                            BackgroundColor="{StaticResource SoftGray}"
+                                            StrokeShape="RoundRectangle 10"
+                                            VerticalOptions="Center">
+                                        <Image Source="{Binding ResolvedMediaSource}"
+                                               Aspect="AspectFill"
+                                               WidthRequest="60"
+                                               HeightRequest="60" />
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                                        <Label Text="{Binding DisplayName}"
+                                               FontAttributes="Bold"
+                                               FontSize="15"
+                                               MaxLines="2"
+                                               LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding MuscleAndEquipmentLine}"
+                                               FontSize="12"
+                                               TextColor="{StaticResource Purple}"
+                                               FontAttributes="Bold" />
+                                        <Label Text="{Binding TargetSummary}"
+                                               FontSize="12"
+                                               TextColor="Gray" />
+                                        <Label Text="{Binding AddedBadgeText}"
+                                               IsVisible="{Binding HasAddedBadge}"
+                                               FontSize="11"
+                                               FontAttributes="Bold"
+                                               TextColor="{AppThemeBinding Light=#2E7D32, Dark=#A5D6A7}" />
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout Grid.Column="2" Spacing="6" VerticalOptions="Center">
+                                        <Button Text="{Binding [Builder_AddButton], Source={x:Static services:LocalizationService.Instance}}"
+                                                BackgroundColor="{StaticResource LimeGreen}"
+                                                TextColor="{StaticResource Black}"
+                                                FontAttributes="Bold"
+                                                FontSize="12"
+                                                CornerRadius="14"
+                                                HeightRequest="34"
+                                                MinimumHeightRequest="0"
+                                                MinimumWidthRequest="0"
+                                                Padding="10,0"
+                                                Clicked="BtnAddExercise_Clicked"
+                                                CommandParameter="{Binding}" />
+                                        <Button Text="{Binding [Builder_PreviewButton], Source={x:Static services:LocalizationService.Instance}}"
+                                                BackgroundColor="{StaticResource LightPurple}"
+                                                TextColor="{StaticResource Black}"
+                                                FontAttributes="Bold"
+                                                FontSize="11"
+                                                CornerRadius="14"
+                                                HeightRequest="30"
+                                                MinimumHeightRequest="0"
+                                                MinimumWidthRequest="0"
+                                                Padding="10,0"
+                                                Clicked="BtnPreviewExercise_Clicked"
+                                                CommandParameter="{Binding}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.Footer>
+                        <VerticalStackLayout Padding="12,10,12,20">
+                            <Button x:Name="BtnLoadMore"
+                                    Text="{Binding [Builder_LoadMoreButton], Source={x:Static services:LocalizationService.Instance}}"
+                                    BackgroundColor="{StaticResource Purple}"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    CornerRadius="20"
+                                    HeightRequest="42"
+                                    Clicked="BtnLoadMore_Clicked" />
+                        </VerticalStackLayout>
+                    </CollectionView.Footer>
+                </CollectionView>
+            </Grid>
+
+            <!-- PESTAÑA 2: MI RUTINA (CONFIGURAR SERIES Y REPS/SEGS) -->
+            <ScrollView x:Name="RoutineConfigView"
+                        Grid.Row="1"
+                        IsVisible="False">
+                <VerticalStackLayout Padding="14,6,14,20" Spacing="12">
+                    <!-- Datos generales de la rutina -->
+                    <Border Padding="14"
+                            StrokeThickness="0"
+                            BackgroundColor="{StaticResource Purple}"
+                            StrokeShape="RoundRectangle 16">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding [Builder_RoutineNameLabel], Source={x:Static services:LocalizationService.Instance}}"
+                                   TextColor="White"
+                                   FontAttributes="Bold"
+                                   FontSize="14" />
+                            <Border Padding="12,0"
+                                    HeightRequest="44"
+                                    BackgroundColor="White"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 22">
+                                <Entry x:Name="EntName"
+                                       FontAttributes="Bold"
+                                       FontSize="14"
+                                       Placeholder="{Binding [Builder_RoutineNamePlaceholder], Source={x:Static services:LocalizationService.Instance}}"
+                                       PlaceholderColor="{StaticResource Gray500}"
+                                       TextColor="{StaticResource Black}"
+                                       BackgroundColor="Transparent" />
+                            </Border>
+
+                            <Label Text="{Binding [Builder_RestTimeLabel], Source={x:Static services:LocalizationService.Instance}}"
+                                   TextColor="White"
+                                   FontAttributes="Bold"
+                                   FontSize="14"
+                                   Margin="0,4,0,0" />
+                            <Border Padding="12,0"
+                                    HeightRequest="44"
+                                    BackgroundColor="White"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 22">
+                                <Entry x:Name="EntDescanso"
+                                       FontAttributes="Bold"
+                                       FontSize="14"
+                                       Placeholder="{Binding [Builder_RestTimePlaceholder], Source={x:Static services:LocalizationService.Instance}}"
+                                       PlaceholderColor="{StaticResource Gray500}"
+                                       TextColor="{StaticResource Black}"
+                                       BackgroundColor="Transparent"
+                                       Keyboard="Numeric"
+                                       Text="60" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Estado vacío si no hay ejercicios elegidos -->
+                    <Border x:Name="EmptySelectedNotice"
+                            Padding="16"
+                            Stroke="{StaticResource Gray300}"
+                            StrokeShape="RoundRectangle 14"
+                            IsVisible="True">
+                        <Label Text="{Binding [Builder_EmptySelected], Source={x:Static services:LocalizationService.Instance}}"
+                               HorizontalTextAlignment="Center"
+                               TextColor="Gray"
+                               FontSize="14" />
+                    </Border>
+
+                    <!-- Lista editable de ejercicios seleccionados -->
+                    <VerticalStackLayout x:Name="SelectedExercisesStack"
+                                         BindableLayout.ItemsSource="{Binding SelectedExercises}"
+                                         Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="12"
+                                        StrokeThickness="1"
+                                        Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}"
+                                        StrokeShape="RoundRectangle 14">
+                                    <VerticalStackLayout Spacing="10">
+                                        <!-- Cabecera del ejercicio + controles de orden y borrado -->
+                                        <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="6">
+                                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                                <Label Text="{Binding DisplayName}"
+                                                       FontAttributes="Bold"
+                                                       FontSize="15" />
+                                                <Label Text="{Binding TargetSummary}"
+                                                       FontSize="13"
+                                                       FontAttributes="Bold"
+                                                       TextColor="{StaticResource Purple}" />
+                                            </VerticalStackLayout>
+
+                                            <Button Grid.Column="1"
+                                                    Text="↑"
+                                                    WidthRequest="34"
+                                                    HeightRequest="34"
+                                                    MinimumWidthRequest="0"
+                                                    MinimumHeightRequest="0"
+                                                    Padding="0"
+                                                    CornerRadius="10"
+                                                    BackgroundColor="{StaticResource SoftGray}"
+                                                    TextColor="{StaticResource Black}"
+                                                    Clicked="BtnMoveUp_Clicked"
+                                                    CommandParameter="{Binding}" />
+                                            <Button Grid.Column="2"
+                                                    Text="↓"
+                                                    WidthRequest="34"
+                                                    HeightRequest="34"
+                                                    MinimumWidthRequest="0"
+                                                    MinimumHeightRequest="0"
+                                                    Padding="0"
+                                                    CornerRadius="10"
+                                                    BackgroundColor="{StaticResource SoftGray}"
+                                                    TextColor="{StaticResource Black}"
+                                                    Clicked="BtnMoveDown_Clicked"
+                                                    CommandParameter="{Binding}" />
+                                            <Button Grid.Column="3"
+                                                    Text="✕"
+                                                    WidthRequest="34"
+                                                    HeightRequest="34"
+                                                    MinimumWidthRequest="0"
+                                                    MinimumHeightRequest="0"
+                                                    Padding="0"
+                                                    CornerRadius="10"
+                                                    BackgroundColor="#FFCDD2"
+                                                    TextColor="#B71C1C"
+                                                    FontAttributes="Bold"
+                                                    Clicked="BtnRemoveExercise_Clicked"
+                                                    CommandParameter="{Binding}" />
+                                        </Grid>
+
+                                        <!-- Controles editables: Series | Modo (Reps/Segs) | Cantidad -->
+                                        <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="6">
+                                            <!-- Series -->
+                                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                                <Label Text="{Binding [Builder_SetsLabel], Source={x:Static services:LocalizationService.Instance}}"
+                                                       FontSize="12"
+                                                       FontAttributes="Bold"
+                                                       HorizontalTextAlignment="Center"
+                                                       TextColor="Gray" />
+                                                <Grid ColumnDefinitions="32,*,32" ColumnSpacing="4">
+                                                    <Button Grid.Column="0"
+                                                            Text="-"
+                                                            WidthRequest="32"
+                                                            HeightRequest="40"
+                                                            MinimumWidthRequest="0"
+                                                            MinimumHeightRequest="0"
+                                                            Padding="0"
+                                                            CornerRadius="10"
+                                                            BackgroundColor="{StaticResource LightPurple}"
+                                                            TextColor="{StaticResource Black}"
+                                                            FontAttributes="Bold"
+                                                            Clicked="BtnSeriesMinus_Clicked"
+                                                            CommandParameter="{Binding}" />
+                                                    <Border Grid.Column="1"
+                                                            Stroke="{StaticResource Gray300}"
+                                                            StrokeShape="RoundRectangle 8"
+                                                            BackgroundColor="White"
+                                                            HeightRequest="40"
+                                                            Padding="2,0">
+                                                        <Entry Text="{Binding SeriesInputText, Mode=TwoWay}"
+                                                               Keyboard="Numeric"
+                                                               MinimumWidthRequest="0"
+                                                               MinimumHeightRequest="0"
+                                                               HorizontalTextAlignment="Center"
+                                                               FontAttributes="Bold"
+                                                               FontSize="14"
+                                                               TextColor="{StaticResource Black}"
+                                                               BackgroundColor="Transparent" />
+                                                    </Border>
+                                                    <Button Grid.Column="2"
+                                                            Text="+"
+                                                            WidthRequest="32"
+                                                            HeightRequest="40"
+                                                            MinimumWidthRequest="0"
+                                                            MinimumHeightRequest="0"
+                                                            Padding="0"
+                                                            CornerRadius="10"
+                                                            BackgroundColor="{StaticResource LightPurple}"
+                                                            TextColor="{StaticResource Black}"
+                                                            FontAttributes="Bold"
+                                                            Clicked="BtnSeriesPlus_Clicked"
+                                                            CommandParameter="{Binding}" />
+                                                </Grid>
+                                            </VerticalStackLayout>
+
+                                            <!-- Toggle Reps <-> Segs -->
+                                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                                <Label Text="{Binding [Builder_ModeLabel], Source={x:Static services:LocalizationService.Instance}}"
+                                                       FontSize="12"
+                                                       FontAttributes="Bold"
+                                                       HorizontalTextAlignment="Center"
+                                                       TextColor="Gray" />
+                                                <Button Text="{Binding ModeToggleText}"
+                                                        HeightRequest="40"
+                                                        WidthRequest="60"
+                                                        MinimumWidthRequest="0"
+                                                        MinimumHeightRequest="0"
+                                                        Padding="4,0"
+                                                        CornerRadius="10"
+                                                        BackgroundColor="{StaticResource Purple}"
+                                                        TextColor="White"
+                                                        FontAttributes="Bold"
+                                                        FontSize="12"
+                                                        Clicked="BtnToggleMode_Clicked"
+                                                        CommandParameter="{Binding}" />
+                                            </VerticalStackLayout>
+
+                                            <!-- Cantidad (Reps o Segs) -->
+                                            <VerticalStackLayout Grid.Column="2" Spacing="4">
+                                                <Label Text="{Binding AmountUnitLabel}"
+                                                       FontSize="12"
+                                                       FontAttributes="Bold"
+                                                       HorizontalTextAlignment="Center"
+                                                       TextColor="Gray" />
+                                                <Grid ColumnDefinitions="32,*,32" ColumnSpacing="4">
+                                                    <Button Grid.Column="0"
+                                                            Text="-"
+                                                            WidthRequest="32"
+                                                            HeightRequest="40"
+                                                            MinimumWidthRequest="0"
+                                                            MinimumHeightRequest="0"
+                                                            Padding="0"
+                                                            CornerRadius="10"
+                                                            BackgroundColor="{StaticResource LimeGreen}"
+                                                            TextColor="{StaticResource Black}"
+                                                            FontAttributes="Bold"
+                                                            Clicked="BtnTargetMinus_Clicked"
+                                                            CommandParameter="{Binding}" />
+                                                    <Border Grid.Column="1"
+                                                            Stroke="{StaticResource Gray300}"
+                                                            StrokeShape="RoundRectangle 8"
+                                                            BackgroundColor="White"
+                                                            HeightRequest="40"
+                                                            Padding="2,0">
+                                                        <Entry Text="{Binding TargetInputText, Mode=TwoWay}"
+                                                               Keyboard="Numeric"
+                                                               MinimumWidthRequest="0"
+                                                               MinimumHeightRequest="0"
+                                                               HorizontalTextAlignment="Center"
+                                                               FontAttributes="Bold"
+                                                               FontSize="14"
+                                                               TextColor="{StaticResource Black}"
+                                                               BackgroundColor="Transparent" />
+                                                    </Border>
+                                                    <Button Grid.Column="2"
+                                                            Text="+"
+                                                            WidthRequest="32"
+                                                            HeightRequest="40"
+                                                            MinimumWidthRequest="0"
+                                                            MinimumHeightRequest="0"
+                                                            Padding="0"
+                                                            CornerRadius="10"
+                                                            BackgroundColor="{StaticResource LimeGreen}"
+                                                            TextColor="{StaticResource Black}"
+                                                            FontAttributes="Bold"
+                                                            Clicked="BtnTargetPlus_Clicked"
+                                                            CommandParameter="{Binding}" />
+                                                </Grid>
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <!-- Barra inferior fija de Guardar -->
+            <Grid Grid.Row="2"
+                  Padding="16,10"
+                  BackgroundColor="{AppThemeBinding Light={StaticResource SoftGray}, Dark={StaticResource OffBlack}}">
+                <Button x:Name="btnAgregar"
+                        Text="{Binding [Builder_SaveButton], Source={x:Static services:LocalizationService.Instance}}"
+                        BackgroundColor="{StaticResource LimeGreen}"
+                        TextColor="{StaticResource Black}"
+                        FontAttributes="Bold"
+                        CornerRadius="24"
+                        HeightRequest="48"
+                        Clicked="btnAgregar_Clicked" />
+            </Grid>
+        </Grid>
+
+        <!-- MODAL OVERLAY: VISTA PREVIA DE GIF ANIMADO E INSTRUCCIONES -->
+        <Grid x:Name="PreviewOverlay"
+              IsVisible="False"
+              BackgroundColor="#99000000"
+              Padding="20">
+            <Border VerticalOptions="Center"
+                    MaximumHeightRequest="620"
+                    Padding="18"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 20"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}">
+                <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="10">
+                    <Label x:Name="PreviewTitleLabel"
+                           Grid.Row="0"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Purple}"
+                           HorizontalTextAlignment="Center" />
+
+                    <Label x:Name="PreviewMetaLabel"
+                           Grid.Row="1"
+                           FontSize="13"
+                           TextColor="Gray"
+                           HorizontalTextAlignment="Center" />
+
+                    <Border Grid.Row="2"
+                            HeightRequest="210"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 14"
+                            BackgroundColor="{StaticResource SoftGray}"
+                            Padding="4">
+                        <Image x:Name="PreviewGifImage"
+                               HeightRequest="202"
+                               Aspect="AspectFit"
+                               IsAnimationPlaying="True" />
+                    </Border>
+
+                    <ScrollView Grid.Row="3" MaximumHeightRequest="170">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding [Builder_PreviewInstructions], Source={x:Static services:LocalizationService.Instance}}"
+                                   FontAttributes="Bold"
+                                   FontSize="14"
+                                   TextColor="{StaticResource Purple}" />
+                            <Label x:Name="PreviewInstructionsLabel"
+                                   FontSize="13"
+                                   LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+                    </ScrollView>
+
+                    <Grid Grid.Row="4" ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0"
+                                Text="{Binding [Common_Close], Source={x:Static services:LocalizationService.Instance}}"
+                                BackgroundColor="{StaticResource Gray300}"
+                                TextColor="{StaticResource Black}"
+                                FontAttributes="Bold"
+                                CornerRadius="20"
+                                HeightRequest="42"
+                                Clicked="BtnClosePreview_Clicked" />
+                        <Button Grid.Column="1"
+                                Text="{Binding [Builder_AddButton], Source={x:Static services:LocalizationService.Instance}}"
+                                BackgroundColor="{StaticResource LimeGreen}"
+                                TextColor="{StaticResource Black}"
+                                FontAttributes="Bold"
+                                CornerRadius="20"
+                                HeightRequest="42"
+                                Clicked="BtnAddFromPreview_Clicked" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

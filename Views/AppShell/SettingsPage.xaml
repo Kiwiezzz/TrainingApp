@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:services="clr-namespace:TrainingApp.Services"
+             x:Class="TrainingApp.Views.AppShell.SettingsPage"
+             Title="{Binding [Settings_Title], Source={x:Static services:LocalizationService.Instance}}">
+    <ScrollView>
+        <VerticalStackLayout Padding="0,0,0,28" Spacing="18">
+            <!-- Encabezado con el estilo de ProfilePage -->
+            <VerticalStackLayout BackgroundColor="{StaticResource LightPurple}"
+                                 Padding="20,18,20,22"
+                                 Spacing="6">
+                <Label Text="{Binding [Settings_Title], Source={x:Static services:LocalizationService.Instance}}"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Black}"
+                       HorizontalOptions="Center" />
+                <Label Text="{Binding [Settings_Subtitle], Source={x:Static services:LocalizationService.Instance}}"
+                       FontSize="14"
+                       TextColor="{StaticResource Black}"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Padding="20,0" Spacing="18">
+                <!-- TARJETA 1: IDIOMA -->
+                <Border Padding="18"
+                        StrokeThickness="1"
+                        Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}"
+                        StrokeShape="RoundRectangle 20">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="{Binding [Settings_LanguageSection], Source={x:Static services:LocalizationService.Instance}}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Purple}" />
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Button x:Name="BtnLangEs"
+                                    Grid.Column="0"
+                                    Text="🇪🇸 Español"
+                                    CornerRadius="18"
+                                    HeightRequest="44"
+                                    FontAttributes="Bold"
+                                    Clicked="BtnLangEs_Clicked" />
+                            <Button x:Name="BtnLangEn"
+                                    Grid.Column="1"
+                                    Text="🇺🇸 English"
+                                    CornerRadius="18"
+                                    HeightRequest="44"
+                                    FontAttributes="Bold"
+                                    Clicked="BtnLangEn_Clicked" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- TARJETA 2: SONIDO AL FINALIZAR DESCANSO -->
+                <Border Padding="18"
+                        StrokeThickness="1"
+                        Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}"
+                        StrokeShape="RoundRectangle 20">
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="{Binding [Settings_SoundSection], Source={x:Static services:LocalizationService.Instance}}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Purple}" />
+
+                        <!-- Activar / Silenciar -->
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Label Grid.Column="0"
+                                   Text="{Binding [Settings_SoundEnabledLabel], Source={x:Static services:LocalizationService.Instance}}"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center" />
+                            <Switch x:Name="SwSoundEnabled"
+                                    Grid.Column="1"
+                                    OnColor="{StaticResource Purple}"
+                                    ThumbColor="{StaticResource LimeGreen}"
+                                    Toggled="SwSoundEnabled_Toggled" />
+                        </Grid>
+
+                        <!-- Volumen -->
+                        <VerticalStackLayout Spacing="4">
+                            <Label x:Name="LblVolume"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray500}" />
+                            <Slider x:Name="SldVolume"
+                                    Minimum="0.1"
+                                    Maximum="1.0"
+                                    MinimumTrackColor="{StaticResource Purple}"
+                                    MaximumTrackColor="{StaticResource Gray300}"
+                                    ThumbColor="{StaticResource LimeGreen}"
+                                    ValueChanged="SldVolume_ValueChanged" />
+                        </VerticalStackLayout>
+
+                        <!-- Selector de tonos -->
+                        <Label Text="{Binding [Settings_SoundToneLabel], Source={x:Static services:LocalizationService.Instance}}"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Purple}" />
+
+                        <VerticalStackLayout x:Name="TonesStack" Spacing="8" />
+
+                        <!-- Audio personalizado desde el dispositivo -->
+                        <Border x:Name="CustomAudioCard"
+                                Padding="12"
+                                StrokeThickness="1"
+                                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                                StrokeShape="RoundRectangle 14">
+                            <VerticalStackLayout Spacing="8">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding [Settings_ToneCustom], Source={x:Static services:LocalizationService.Instance}}"
+                                               FontSize="15"
+                                               FontAttributes="Bold" />
+                                        <Label x:Name="LblCustomAudioName"
+                                               FontSize="12"
+                                               TextColor="Gray"
+                                               LineBreakMode="TailTruncation" />
+                                    </VerticalStackLayout>
+
+                                    <Button x:Name="BtnPreviewCustom"
+                                            Grid.Column="1"
+                                            Text="{Binding [Settings_TestSound], Source={x:Static services:LocalizationService.Instance}}"
+                                            BackgroundColor="{StaticResource LimeGreen}"
+                                            TextColor="{StaticResource Black}"
+                                            FontAttributes="Bold"
+                                            FontSize="12"
+                                            CornerRadius="14"
+                                            HeightRequest="34"
+                                            MinimumHeightRequest="0"
+                                            MinimumWidthRequest="0"
+                                            Padding="12,0"
+                                            IsVisible="False"
+                                            Clicked="BtnPreviewCustom_Clicked" />
+                                </Grid>
+
+                                <Button x:Name="BtnPickCustomAudio"
+                                        Text="{Binding [Settings_ChooseCustomAudio], Source={x:Static services:LocalizationService.Instance}}"
+                                        BackgroundColor="{StaticResource LightPurple}"
+                                        TextColor="{StaticResource Black}"
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        CornerRadius="16"
+                                        HeightRequest="40"
+                                        Clicked="BtnPickCustomAudio_Clicked" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

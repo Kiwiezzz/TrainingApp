@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TrainingApp.Views.AppShell.CronoTemp"
+             Title="CronoTemp">
+    <VerticalStackLayout
+ Padding="30,0"
+ Spacing="25">
+
+        <Label
+     
+     Text="Ejercicio 1"
+     Style="{StaticResource Headline}"
+     SemanticProperties.HeadingLevel="Level1"/>
+        <HorizontalStackLayout>
+            <Entry x:Name="entMinutos" Placeholder="mm" WidthRequest="10" TextChanged="OnTextChanged"/>
+            <Label Text=":"/>
+            <Entry x:Name="entSegundos" Placeholder="ss" WidthRequest="10" TextChanged="OnTextChanged"/>
+            <Button Text="Actualizar" Clicked="Actualizar"/>
+            <VerticalStackLayout>
+                <Label FontSize="10" Text="(Si pones minutos y segundos se vuelve temporizador)"/>
+                <Label FontSize="10" Text="(Si pones 0:0 se vuelve un cronometro)"/>
+            </VerticalStackLayout>
+        </HorizontalStackLayout>
+
+        <Label 
+         x:Name="lblTiempo"
+         Text="00:00.0"
+         FontSize="Title"
+         HorizontalOptions="Center"/>
+
+        <Grid HorizontalOptions="Center"
+     ColumnDefinitions="*,*"
+     Padding="0"
+     RowSpacing="50"
+     ColumnSpacing="50">
+            <ImageButton
+             x:Name="btnInicioPausa"
+             Grid.Column="0"
+             Source="play" 
+             HorizontalOptions="Fill"
+             WidthRequest="70"
+             HeightRequest="70"
+             VerticalOptions="Center"
+             CornerRadius="50"
+             BackgroundColor="#B3A0FF"
+             Clicked="BtnInicioPausa_Clicked"/>
+
+            <ImageButton
+             x:Name="btnReiniciar"
+             Grid.Column="1"
+             Source="restart" 
+             Margin="0" 
+             Padding="0" 
+             WidthRequest="70"
+             HeightRequest="70"
+             VerticalOptions="Center"
+             HorizontalOptions="End"
+             CornerRadius="50"
+             BackgroundColor="Gray"
+         
+             Clicked="BtnReiniciar_Clicked"/>
+
+        </Grid>
+
+        <ImageButton
+         x:Name="btnParar"
+         IsVisible="False"   
+         CornerRadius="50"
+         Source="stop"
+         Clicked="OnStopAlarmClicked"
+         BackgroundColor="Red"
+         HorizontalOptions="Center" />
+
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:services="clr-namespace:TrainingApp.Services"
+             x:Class="TrainingApp.Views.AppShell.WorkoutPage"
+             Title="{Binding [Workout_Title], Source={x:Static services:LocalizationService.Instance}}"
+             Shell.TabBarIsVisible="False">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label x:Name="ProgressLabel"
+                   IsVisible="False"
+                   HorizontalTextAlignment="Center"
+                   FontSize="13"
+                   FontAttributes="Bold"
+                   TextColor="Gray" />
+
+            <Label x:Name="ExerciseLabel"
+                   HorizontalTextAlignment="Center"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Purple}"
+                   FontSize="24"
+                   Text="{Binding [Workout_Ready], Source={x:Static services:LocalizationService.Instance}}" />
+
+            <!-- Aviso claro durante el descanso indicando qué ejercicio/serie sigue -->
+            <Border x:Name="RestBannerBorder"
+                    IsVisible="False"
+                    Padding="16"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    BackgroundColor="{StaticResource LightPurple}">
+                <VerticalStackLayout Spacing="6">
+                    <Label x:Name="RestSubtitleLabel"
+                           HorizontalTextAlignment="Center"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Black}" />
+                    <Label x:Name="RestNextLabel"
+                           HorizontalTextAlignment="Center"
+                           FontSize="14"
+                           TextColor="{StaticResource Black}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout x:Name="StackData"
+                                 IsVisible="False"
+                                 Spacing="8">
+                <Label x:Name="DescriptionLabel"
+                       HorizontalTextAlignment="Center"
+                       FontSize="13"
+                       Margin="0,0,0,4"
+                       Text="" />
+                <Label x:Name="RepsLabel"
+                       HorizontalTextAlignment="Center"
+                       FontAttributes="Bold"
+                       FontSize="18"
+                       Text="" />
+                <Label x:Name="SeriesLabel"
+                       HorizontalTextAlignment="Center"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Purple}"
+                       Text="" />
+                <Border HeightRequest="256"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 16"
+                        BackgroundColor="{StaticResource SoftGray}"
+                        Padding="6">
+                    <Image HeightRequest="244"
+                           Aspect="AspectFit"
+                           IsAnimationPlaying="True"
+                           x:Name="ImgExercise" />
+                </Border>
+            </VerticalStackLayout>
+
+            <Label x:Name="TimeLabel"
+                   HorizontalOptions="Center"
+                   FontAttributes="Bold"
+                   FontSize="42"
+                   Text="00:00:00" />
+
+            <Button x:Name="StartButton"
+                    Text="{Binding [Workout_ImReady], Source={x:Static services:LocalizationService.Instance}}"
+                    Clicked="StartRoutineButton_Clicked_1"
+                    HorizontalOptions="Center"
+                    Padding="40,0"
+                    CornerRadius="24"
+                    Margin="10" />
+
+            <VerticalStackLayout x:Name="StackStart" IsVisible="False">
+                <Button x:Name="StartRoutineButton"
+                        Text="{Binding [Workout_Start], Source={x:Static services:LocalizationService.Instance}}"
+                        HorizontalOptions="Center"
+                        Padding="40,0"
+                        CornerRadius="24"
+                        Clicked="StartRoutineButton_Clicked"
+                        Margin="10" />
+            </VerticalStackLayout>
+
+            <HorizontalStackLayout x:Name="ActiveControlsStack"
+                                   IsVisible="False"
+                                   HorizontalOptions="Center"
+                                   Spacing="16">
+                <Button x:Name="AddRestTimeButton"
+                        IsVisible="False"
+                        Text="{Binding [Workout_Add15s], Source={x:Static services:LocalizationService.Instance}}"
+                        BackgroundColor="{StaticResource LimeGreen}"
+                        TextColor="{StaticResource Black}"
+                        FontAttributes="Bold"
+                        CornerRadius="22"
+                        HeightRequest="46"
+                        Padding="18,0"
+                        VerticalOptions="Center"
+                        Clicked="AddRestTimeButton_Clicked" />
+
+                <ImageButton x:Name="StopButton"
+                             Source="stop"
+                             HorizontalOptions="Center"
+                             WidthRequest="68"
+                             HeightRequest="68"
+                             VerticalOptions="Center"
+                             CornerRadius="34"
+                             BackgroundColor="{StaticResource LightPurple}"
+                             Clicked="StopButton_Clicked" />
+            </HorizontalStackLayout>
+
+            <Button x:Name="BackHomeButton"
+                    IsVisible="False"
+                    Text="{Binding [Workout_BackHome], Source={x:Static services:LocalizationService.Instance}}"
+                    BackgroundColor="{StaticResource LimeGreen}"
+                    TextColor="{StaticResource Black}"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    CornerRadius="24"
+                    Padding="36,0"
+                    HeightRequest="48"
+                    Clicked="BackHomeButton_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
