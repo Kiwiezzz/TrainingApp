@@ -79,4 +79,4 @@ El instalador queda en `bin/Release/net10.0-android/publish/com.ulaprojects.trai
 
 ## Créditos
 
-La entrega académica original del semestre B-2024 en la Universidad de los Andes se desarrolló en equipo junto a compañeros de la asignatura Programación 2 ([repositorio grupal original](https://github.com/Ula-projects/TrainingApp)). Este repositorio recoge la actualización y ampliación independiente realizada en 2026 para portafolio.
+La entrega académica original del semestre B-2024 en la Universidad de los Andes se desarrolló en equipo junto a compañeros de la asignatura Programación 2. Este repositorio recoge la actualización y ampliación independiente realizada en 2026 para portafolio.
