@@ -79,4 +79,4 @@ The signed package is written to `bin/Release/net10.0-android/publish/com.ulapro
 
 ## Credits
 
-The original B-2024 academic submission at Universidad de los Andes was built as a team project with classmates from the Programming 2 course ([original group repository](https://github.com/Ula-projects/TrainingApp)). This repository contains my independent 2026 update and feature expansion for portfolio purposes.
+The original B-2024 academic submission at Universidad de los Andes was built as a team project with classmates from the Programming 2 course. This repository contains my independent 2026 update and feature expansion for portfolio purposes.
