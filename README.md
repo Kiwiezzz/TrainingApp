@@ -4,6 +4,16 @@
 
 Cross-platform personal workout application built with C# and .NET MAUI for Android and Windows. It lets users structure routines by sets, reps, or timed intervals, run guided workout sessions with configurable rest timers, view animated exercise demos offline, and share routines across devices through QR codes.
 
+## Screenshots
+
+| Welcome | Routines and offline cache | Active workout |
+| :---: | :---: | :---: |
+| <img src="./assets/screenshots/en/welcome.png" width="250" alt="Welcome screen" /> | <img src="./assets/screenshots/en/home.png" width="250" alt="Home routines screen" /> | <img src="./assets/screenshots/en/workout.png" width="250" alt="Active workout session" /> |
+
+| QR routine sharing | Language and audio settings |
+| :---: | :---: |
+| <img src="./assets/screenshots/en/qr-share.png" width="250" alt="QR routine sharing screen" /> | <img src="./assets/screenshots/en/settings.png" width="250" alt="Settings screen" /> |
+
 ## Project background
 
 The first version of this project was developed during the B-2024 semester as the final assignment for Programming 2 in the Systems Engineering program at Universidad de los Andes (ULA). In 2026, I revisited the codebase with the help of AI tools to fix bugs from the original submission, migrate the project to .NET 10, and add a local bilingual exercise catalog, customizable rest alerts, and QR routine sharing.

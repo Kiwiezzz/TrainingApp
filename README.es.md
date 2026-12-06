@@ -4,6 +4,16 @@
 
 Aplicación multiplataforma de entrenamiento personal desarrollada en C# y .NET MAUI para Android y Windows. Permite estructurar rutinas por series, repeticiones o tiempo, ejecutar sesiones guiadas con cronómetro y descansos configurables, consultar demostraciones animadas sin conexión y compartir rutinas entre dispositivos mediante códigos QR.
 
+## Capturas de pantalla
+
+| Bienvenida | Rutinas y caché sin conexión | Entrenamiento en curso |
+| :---: | :---: | :---: |
+| <img src="./assets/screenshots/es/welcome.png" width="250" alt="Pantalla de bienvenida" /> | <img src="./assets/screenshots/es/home.png" width="250" alt="Pantalla principal de rutinas" /> | <img src="./assets/screenshots/es/workout.png" width="250" alt="Sesión de entrenamiento activa" /> |
+
+| Compartir rutina por QR | Idioma y alertas de sonido |
+| :---: | :---: |
+| <img src="./assets/screenshots/es/qr-share.png" width="250" alt="Pantalla para compartir código QR" /> | <img src="./assets/screenshots/es/settings.png" width="250" alt="Pantalla de ajustes" /> |
+
 ## Contexto del proyecto
 
 La primera versión de este proyecto se desarrolló durante el semestre B-2024 como entrega final de la asignatura Programación 2 de Ingeniería de Sistemas en la Universidad de los Andes (ULA). En 2026 retomé el código base con apoyo de herramientas de inteligencia artificial para corregir fallos de la entrega original, migrar la aplicación a .NET 10 e incorporar funciones nuevas como el catálogo local bilingüe, las alertas sonoras personalizables y el intercambio de rutinas por QR.
